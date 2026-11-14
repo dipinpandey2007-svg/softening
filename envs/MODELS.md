@@ -1,0 +1,13 @@
+# Candidate models (checked 14 Nov 2026 from PyPI, GitHub, Hugging Face)
+
+| Role | Model | Package (version) | Weights licence |
+| --- | --- | --- | --- |
+| 2023 baseline | MACE-MP-0 (a/b/b3 variants exist) | mace-torch 0.3.17 | MIT |
+| OMat24 | MACE-OMAT-0 (medium or small) | mace-torch 0.3.17 | ASL (Academic Software License; check terms before use) |
+| Newest | UMA-S (uma-s-1p2p1 listed on HF; 1p1 is the one in the paper) | fairchem-core 2.25.0 (MIT code) | FAIR Chemistry licence + use policy, gated on Hugging Face (needs account and agreement) |
+| Alternative baseline | CHGNet | chgnet 0.4.2 | Modified BSD |
+
+Notes
+- Both MACE models share one environment; UMA needs its own (fairchem vs MACE conflict).
+- UMA has task heads; bulk crystals should use `omat` (PBE/PBE+U, VASP 54 like OMat24). Confirm at stage 3.
+- Not yet downloaded: any weights.

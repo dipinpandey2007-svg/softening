@@ -4,6 +4,7 @@ except the fit itself (elastic.py).
 Run from softening/:
     python src/run_elastic.py                       # all 40 with MACE-MP-0 medium
     python src/run_elastic.py --model medium-omat-0  # all 40 with MACE-OMAT-0 medium (ASL licence)
+    python src/run_elastic.py --model uma-s-1p2p1    # all 40 with UMA-S (use the UMA environment)
     python src/run_elastic.py --materials Cu MgCu2 --out results/test.csv
 Break-it options (each needs --out):
     --no-relax-ions        keep atoms frozen inside strained cells
@@ -41,7 +42,8 @@ FMAX = 1e-4  # eV/A, force limit for atoms inside a strained cell
 MAX_STEPS = 500
 
 # --model name -> default results file for a full run
-MODELS = {"medium": "results/mace_mp0.csv", "medium-omat-0": "results/mace_omat0.csv"}
+MODELS = {"medium": "results/mace_mp0.csv", "medium-omat-0": "results/mace_omat0.csv",
+          "uma-s-1p2p1": "results/uma_s.csv"}
 
 # Starting guesses (angstrom) for materials with no lattice constant in reference_pbe.csv.
 # They only set the search window; the model decides the final value.
@@ -51,6 +53,32 @@ GUESS_A = {"K": 5.28, "Nb": 3.31, "NiTi": 3.01, "Ni3Ga": 3.59, "ZrCo2": 6.95}
 def read_data(name):
     with open(ROOT / "data" / name, encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def make_calculator(model):
+    """Each model family lives in its own environment, so import only what is needed."""
+    if not model.startswith("uma"):
+        from mace.calculators import mace_mp
+
+        return mace_mp(model=model, device="cpu", default_dtype="float64")
+
+    import torch
+    from fairchem.core import FAIRChemCalculator, pretrained_mlip
+    from fairchem.core.units.mlip_unit.api.inference import inference_settings_batch
+    from huggingface_hub import hf_hub_download
+
+    # The file must already be downloaded: this call never fetches anything. Loading by path
+    # skips the per-element reference energies. Those only add a constant energy per atom,
+    # which changes neither the stress nor the lattice constant with the lowest energy.
+    path = hf_hub_download("facebook/UMA", f"{model}.pt", subfolder="checkpoints",
+                           local_files_only=True)
+    # The plain, unmerged, uncompiled mode in float64, to match the MACE runs. The default
+    # modes are reduced-precision, which is risky when fitting tiny strains.
+    settings = inference_settings_batch()
+    settings.base_precision_dtype = torch.float64
+    unit = pretrained_mlip.get_predict_unit(path, inference_settings=settings, device="cpu")
+    # "omat" is the head for bulk inorganic crystals (trained on OMat24).
+    return FAIRChemCalculator(unit, task_name="omat")
 
 
 def relax_lattice(material, sb, guess, calc):
@@ -128,7 +156,7 @@ def fit_row(material, sb, raw, sizes, relax_ions):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--model", default="medium", choices=list(MODELS),
-                   help="medium = MACE-MP-0 (2023); medium-omat-0 = MACE-OMAT-0")
+                   help="medium = MACE-MP-0 (2023); medium-omat-0 = MACE-OMAT-0; uma-s-1p2p1 = UMA-S")
     p.add_argument("--materials", nargs="*")
     p.add_argument("--strains", nargs="+", type=float, default=[0.005, 0.01])
     p.add_argument("--no-relax-ions", action="store_true")
@@ -152,9 +180,7 @@ def main():
     # Fail now, not after the first material has been computed.
     fit_stiffness([-0.01, -0.005, 0.005, 0.01], [-0.01, -0.005, 0.005, 0.01])
 
-    from mace.calculators import mace_mp
-
-    calc = mace_mp(model=args.model, device="cpu", default_dtype="float64")
+    calc = make_calculator(args.model)
     out.parent.mkdir(parents=True, exist_ok=True)
 
     rows, raws, failures = [], {}, []

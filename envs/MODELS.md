@@ -13,3 +13,4 @@ Notes
 - Downloaded (1 Dec 2026): MACE-MP-0 medium only (`20231203mace128L1_epoch199model`).
 - **Decided 1 Dec 2026 (stage 2): MACE-MP-0, MACE-OMAT-0, UMA-S.** Use checkpoint `uma-s-1p2p1` (Hugging Face says uma-s-1 "has a known extensivity bug").
 - Checked 1 Dec 2026: the MACE-OMAT-0 licence (ASL) is "for academic non-commercial use only"; needs mace-torch ≥ 0.3.10. UMA access form asks for legal name, date of birth and organisation.
+- UMA access on Hugging Face granted 1 Dec 2026 (user's account). Weights not downloaded yet; needs its own fairchem environment.

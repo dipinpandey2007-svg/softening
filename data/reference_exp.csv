@@ -1,0 +1,41 @@
+material,C11_exp,C12_exp,C44_exp,T_K,tier,source,flags,notes
+Al,114.3,61.9,31.6,0,lowT,LLV2021,,0 K per table caption
+Cu,176.2,124.9,81.8,0,lowT,LLV2021,,0 K per table caption
+Ag,131.4,97.3,51.1,0,lowT,LLV2021,,0 K per table caption
+Au,201.6,169.7,45.4,0,lowT,LLV2021,,0 K per table caption; PBE in the same table gives C44 = 23 GPa (PBE itself very soft here)
+Ni,261.2,150.8,131.7,0,lowT,LLV2021,magnetic,0 K per table caption; ferromagnetic; field/no-field values differ (LR1973 Table 6)
+Pd,234.1,176.1,71.2,0,lowT,LLV2021,,0 K per table caption
+Pt,358.0,253.6,77.4,0,lowT,LLV2021,,0 K per table caption
+Rh,413,194,184,~295,RT,LLV2021;MP1996,,marked room temperature in LLV2021; same numbers in MP1996 Table III
+Ir,580.0,242.0,256.0,~295,RT,LLV2021,,marked room temperature in LLV2021; MP1996 gives 590/249/262
+Pb,,,,,pending,,soft,candidate low-T source (unverified): Waldorf & Alers 1962
+Li,,,,,pending,,phase,bcc partly transforms below ~70 K; measured bcc values will be above that; candidate (unverified): Nash & Smith 1959
+Na,,,,,pending,,phase,bcc partly transforms below ~36 K; candidate (unverified): Diederich & Trivisonno 1966
+K,,,,,pending,,soft,candidate (unverified): Marquardt & Trivisonno 1965
+V,228,119,43,~295,RT,MP1996,,"MP1996 Table III 'Exp' (from Simmons & Wang 1971); temperature not stated, treated as room temperature because its Cu row (168/121/75) is the RT set; low-T candidate (unverified): Alers 1960"
+Nb,246,139,29,~295,RT,MP1996,,"as for V; low-T candidate (unverified): Carroll 1965"
+Ta,261,157,82,~295,RT,MP1996,,"as for V; 4.2 K data exist in Featherston & Neighbours 1963 (citation checked in arXiv 2501.00127; values not yet seen); C44 differs by 6.3% between 4.2 K and 298 K (same paper)"
+Cr,346,66,100,~295,RT,MP1996,magnetic;exclude-exp,"antiferromagnetic (Neel ~311 K, near room temperature) so the RT values include magnetic anomalies; keep PBE comparison only"
+Mo,450,173,125,~295,RT,MP1996,,"MP1996 marks this row as from a different experiment (its ref 31); 4.2 K data in Featherston & Neighbours 1963 (values not yet seen)"
+W,523,203,160,~295,RT,MP1996,,"4.2 K data in Featherston & Neighbours 1963 (values not yet seen); C44 differs by only 1.5% between 4.2 K and 298 K (arXiv 2501.00127)"
+Fe,229,134,115,~293,RT,LR1973,magnetic,"LR1973 Table 5 'best values' (uncertainty 9/9/3 GPa), room temperature; low-T curves from Rayne & Chandrasekhar 1961 and Dever 1972 are shown only as a figure (LR1973 fig. 15)"
+NiAl,,,,,pending,,,candidate (unverified): Rusovic & Warlimont 1977
+CoAl,,,,,none-found,,,no single-crystal data found yet; PBE only
+FeAl,,,,,pending,,magnetic,"PBE wrongly predicts a ferromagnet; real B2 FeAl is not magnetically ordered; Leamy, Gibson & Kayser 1967 measured Fe-Al single crystals vs temperature (listed in LR1973 Table 5)"
+CuZn,,,,,pending,,,candidate (unverified): McManus 1963
+AuZn,,,,,pending,,,candidate (unverified): Schiltz & Smith (low-T ultrasonic studies)
+AgMg,,,,,pending,,,candidate (unverified): Cheng 1967
+CuPd,,,,,none-found,,,PBE only so far
+NiTi,,,,,excluded,,unstable;exclude-exp,cubic B2 exists only above ~330 K; no low-T experiment possible; PBE-only stress test (expect C' < 0 or near 0)
+Ni3Al,,,,,pending,,,candidate (unverified): Kayser & Stassis 1981
+Ni3Ga,,,,,none-found,,,PBE only so far
+Cu3Au,,,,,pending,,,candidate (unverified): Flinn McManus & Rayne 1960 (ordered vs disordered matters)
+Pt3Al,,,,,none-found,,phase,cubic L1_2 is reported not to be the low-T phase (unverified; a tetragonal variant); check which polymorph MP has
+Al3Sc,,,,,none-found,,,PBE only so far
+Ir3Nb,,,,,none-found,,,PBE only so far
+Ni3Si,,,,,none-found,,,PBE only so far
+MgCu2,,,,,none-found,,,PBE only so far
+ZrCo2,,,,,none-found,,,PBE only so far
+TiCr2,,,,,none-found,,,PBE only so far
+Fe3Al,,,,,pending,,magnetic,"Leamy, Gibson & Kayser 1967 (Fe-Al crystals vs temperature; listed in LR1973 Table 5); D0_3 order must match"
+AlLi,,,,,none-found,,,PBE only so far

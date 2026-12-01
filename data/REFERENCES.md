@@ -1,0 +1,60 @@
+# Reference data (stage 3, 1 Dec 2026)
+
+Written by Claude. Decisions are the user's (1 Dec 2026); sources were read on the dates given, not quoted from memory. Anything marked "unverified" is a lead to check, not a value.
+
+## Files
+
+| File | What | State |
+| --- | --- | --- |
+| `reference_pbe_mp.csv` | Materials Project PBE C11, C12, C44, lattice constant, MP ID, magnetic ordering | **Not yet created.** Run `python src/fetch_mp_elastic.py` once `MP_API_KEY` is in `softening/.env` |
+| `reference_exp.csv` | Experimental C11, C12, C44 (GPa), temperature, tier, source, flags | 9 low-T or RT fcc values verified; 7 bcc RT values; 24 pending or none |
+| `raw/` | Raw API responses (gitignored) | created by the script |
+
+## Decisions (user, 1 Dec 2026)
+
+1. **DFT reference = Materials Project elastic tensors.** They use the same calculation family as MACE-MP-0's training data (MPtrj): PBE, VASP PAW, no +U for these compositions (MP applies +U only to oxides and fluorides). Gaps get filled from published PBE papers, flagged.
+2. **Experiment = low temperature only.** The main experimental comparison uses values measured at 0–80 K or extrapolated to 0 K. Room-temperature (RT) values are recorded with tier `RT` and kept out of the experimental fit. They can be shown separately.
+3. **Hard cases kept and flagged, none dropped.** Main statistics will be computed with and without flagged materials.
+
+## Materials Project method (read 1 Dec 2026)
+
+From [MP elasticity methodology](https://docs.materialsproject.org/methodology/materials-methodology/elasticity) and the [Hubbard U page](https://docs.materialsproject.org/methodology/materials-methodology/calculation-details/gga+u-calculations/hubbard-u-values):
+
+- PBE GGA, VASP PAW; 700 eV cutoff; 7000 k-points per reciprocal atom for metals.
+- Conventional cell. Strains are −1%, −0.5%, +0.5% and +1% in six strain states (24 cells), with ions relaxed in each strained cell. The fit is stress against strain (not energy), using Green–Lagrange strain.
+- +U applies only to oxides and fluorides of Co, Cr, Fe, Mn, Mo, Ni, V and W, so it does not affect any of our 40.
+- Magnetism setup is **not described** on these pages. The script records each entry's magnetic ordering and moment, and Fe, Ni, Cr, FeAl and Fe3Al get checked by hand.
+- Unconverged tensors are re-run with tighter settings; the page claims about 5% convergence for over 95% of systems.
+- API details (from the [OpenAPI spec](https://api.materialsproject.org/openapi.json), v0.88.3): `/materials/elasticity/` filters by `chemsys` or `material_ids`, not by formula. Fields `elastic_tensor.ieee_format` (GPa), `state`, `deprecated`, `warnings`. The functional is not stored per entry.
+
+**Mismatch to remember:** MACE-OMAT-0 and UMA (omat head) were trained on OMat24, which uses PBE/PBE+U with newer VASP pseudopotentials. MP is therefore an exact match for MACE-MP-0's training labels and a close one for the other two. Say this in the write-up.
+
+## Experimental sources used
+
+| Key | Source | What we took | Temperature |
+| --- | --- | --- | --- |
+| LLV2021 | Li, Lu & Vitos, arXiv [2102.01972](https://arxiv.org/abs/2102.01972), Supplementary Table S3 (citing Simmons & Wang) | Al, Cu, Ag, Au, Ni, Pd, Pt; Rh, Ir | Caption: all values 0 K "except those … at the room temperature marked by *". The asterisks were lost in PDF-to-text extraction; the HTML version marks Rh and Ir |
+| MP1996 | Mehl & Papaconstantopoulos, PRB 54, 4519 (1996), arXiv [mtrl-th/9602003](https://arxiv.org/abs/mtrl-th/9602003), Table III "Exp" (from Simmons & Wang 1971) | V, Nb, Ta, Cr, Mo, W | Not stated. Treated as RT because its Cu row (168/121/75) is the RT set, while the 0 K set is 176/125/82 |
+| LR1973 | Ledbetter & Reed, J. Phys. Chem. Ref. Data 2, 531 (1973), [NIST reprint](https://srd.nist.gov/jpcrdreprint/1.3253127.pdf), Table 5 | Fe "best values" 229/134/115 GPa (uncertainty 9/9/3) | RT. Low-T curves appear only as a figure |
+| — | Bijjala, Atlas & Kumar, arXiv [2501.00127](https://arxiv.org/abs/2501.00127) | No values. Confirms Featherston & Neighbours, Phys. Rev. 130, 1324 (1963) measured Mo, Ta, W at 4.2 K, and that 4.2 K vs 298 K differs by under 2.2% (C11, C12) and 1.5–6.3% (C44) | — |
+
+Not used: the experimental lattice constants in LLV2021 have only two decimals and look like room-temperature values (Cu 3.62 Å). **Lattice-constant reference still to choose:** ideally values corrected to 0 K for thermal expansion and zero-point motion.
+
+## Hard cases
+
+| Material | Problem | Handling |
+| --- | --- | --- |
+| NiTi | Cubic B2 exists only above about 330 K | PBE only; `exclude-exp`. Stress test: C′ should be negative or close to zero |
+| Cr | Antiferromagnetic; Néel temperature about 311 K, so RT data carry magnetic anomalies | PBE only (`exclude-exp`); check MP's magnetic state |
+| FeAl | PBE predicts a ferromagnet; the real material is not ordered | Flag `magnetic`; report separately |
+| Fe, Ni, Fe3Al | Ferromagnets (PBE handles Fe and Ni well) | Flag `magnetic`; check MP moment (Fe about 2.2, Ni about 0.6 μB per atom expected) |
+| Li, Na | bcc partly transforms at low T | Flag `phase`; use bcc measured above the transition, noting the temperature |
+| Pt3Al | Cubic L1₂ reportedly not the low-T phase (unverified) | Flag `phase`; check MP polymorph |
+| Pb, K | Very soft, so signals are small | Flag `soft` (numerical noise matters more) |
+
+## Still to do (next session or user)
+
+1. **User:** create a Materials Project account and API key, add `MP_API_KEY=...` to `softening/.env`, and run `python src/fetch_mp_elastic.py`. Expect some intermetallics to have no MP elastic tensor. Those get `notes` = "no successful MP elastic tensor".
+2. Fill `pending` rows from the original papers (candidates listed in the csv, all unverified): the low-T bcc data (Featherston & Neighbours 1963 for Mo, Ta, W), alkalis, Pb, NiAl, Ni3Al, Cu3Au, CuZn, AuZn, AgMg and Fe–Al. Many are paywalled, so the IIT Kanpur library access may be needed.
+3. Choose the lattice-constant reference.
+4. Experimental coverage of intermetallics will stay thin, so the PBE comparison is the backbone and experiment is a check on the elements.

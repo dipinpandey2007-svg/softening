@@ -6,7 +6,7 @@
 
 **Angle (from the stage 2 literature check, `report/literature.md`):** a 2026 preprint found the newest models no longer soften on *average* shear modulus. This project splits the stiffness into the separate cubic constants (C11, C12, C44), where softening may survive, and compares three model generations (MACE-MP-0, MACE-OMAT-0, UMA-S) against PBE and experimental references.
 
-Status: stage 1 done (setup and a copper check, `src/cu_smoke.py`); stage 2 done (literature, 40 cubic materials in `data/materials.csv`). Results, figures and write-up come later.
+Status: stage 1 done (setup and a copper check, `src/cu_smoke.py`); stage 2 done (literature, 40 cubic materials in `data/materials.csv`); stage 3 in progress (reference data: `data/REFERENCES.md`, `data/reference_exp.csv`, `src/fetch_mp_elastic.py`, which needs an MP API key in `.env`). Results, figures and write-up come later.
 
 ## Layout
 

@@ -30,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ATOMS_PER_CONVENTIONAL_CELL = {"A1": 4, "A2": 2, "B2": 2, "L1_2": 4, "C15": 24, "D0_3": 16, "B32": 16}
 EXPECTED_UNSTABLE = {"NiTi"}
-LIT_PRIORITY = ["Shang2010", "LLV2021"]  # first is used as the value, any other as cross-check
+LIT_PRIORITY = ["Shang2010", "LLV2021", "Wang2020"]  # first complete set is the fallback value
 
 
 def parse_formula(formula):
@@ -84,6 +84,14 @@ def load_dejong(materials):
     return out, True
 
 
+def num(x):
+    return float(x) if x.strip() else None
+
+
+def complete(c):
+    return c is not None and all(c[k] is not None for k in ("C11", "C12", "C44"))
+
+
 def check(name, cand, cross):
     if cand is None:
         return "no value"
@@ -94,6 +102,8 @@ def check(name, cand, cross):
     if cross:
         for k in ("C11", "C12", "C44"):
             ref = cross[k]
+            if ref is None:  # paper gives only some constants
+                continue
             if abs(cand[k] - ref) > max(0.15 * abs(ref), 5):
                 return f"{k} {cand[k]:.0f} vs {ref:.0f} in {cross['source']}"
     return ""
@@ -105,8 +115,8 @@ def main():
     lit = {}
     for r in csv.DictReader(open(ROOT / "data" / "pbe_literature.csv", encoding="utf-8")):
         lit.setdefault(r["material"], {})[r["source"]] = dict(
-            source=r["source"], id="", a=float(r["a_A"]), C11=float(r["C11"]), C12=float(r["C12"]),
-            C44=float(r["C44"]), dev=0.0, note=r["notes"])
+            source=r["source"], id="", a=num(r["a_A"]), C11=num(r["C11"]), C12=num(r["C12"]),
+            C44=num(r["C44"]), dev=0.0, note=r["notes"])
     dj, have_dj = load_dejong(materials)
 
     rows = []
@@ -117,9 +127,11 @@ def main():
         if r["mp_id"]:
             mp_cand = dict(source="MP", id=r["mp_id"], a=float(r["a_pbe_A"]), C11=float(r["C11_pbe"]),
                            C12=float(r["C12_pbe"]), C44=float(r["C44_pbe"]), dev=float(r["cubic_dev_GPa"]), note="")
-        papers = [lit.get(name, {}).get(s) for s in LIT_PRIORITY if lit.get(name, {}).get(s)]
-        lit_cand = papers[0] if papers else None
-        cross = lit_cand  # published PBE value used to cross-check database entries
+        papers = [lit[name][s] for s in LIT_PRIORITY + sorted(lit.get(name, {})) if s in lit.get(name, {})]
+        papers = list({p["source"]: p for p in papers}.values())  # unique, priority order
+        cross = papers[0] if papers else None  # published PBE value used to cross-check database entries
+        full = [p for p in papers if complete(p)]
+        lit_cand = full[0] if full else None  # only a complete set can be used as the value
 
         chosen, reasons = None, []
         for cand in (mp_cand, dj.get(name)):
@@ -131,13 +143,14 @@ def main():
             elif chosen is None:
                 chosen = cand
         if chosen is None and lit_cand is not None:
-            why = check(name, lit_cand, papers[1] if len(papers) > 1 else None)
+            other = next((p for p in papers if p is not lit_cand), None)
+            why = check(name, lit_cand, other)
             chosen = lit_cand
             if why:
-                reasons.append(f"{lit_cand['source']} differs from {papers[1]['source']}: {why.split(' in ')[0]}")
+                reasons.append(f"{lit_cand['source']} differs from {other['source']}: {why.split(' in ')[0]}")
 
         def fmt(c, k):
-            return f"{c[k]:.1f}" if c else ""
+            return f"{c[k]:.1f}" if c and c[k] is not None else "-"
         dj_c = dj.get(name)
         # Where both databases give a cubic tensor, flag disagreement between them
         # (same method, different years and settings), since many rows have no paper to check against.

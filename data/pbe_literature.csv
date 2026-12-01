@@ -17,3 +17,5 @@ Pd,LLV2021,3.94,199.3,151.4,57.7,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-
 Pt,LLV2021,3.97,309.5,217.5,58.4,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
 Rh,LLV2021,3.82,411.6,180.5,185.1,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
 Ir,LLV2021,3.87,586.2,231.9,258.9,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
+V,Wang2020,,266.8,138.5,25.5,VASP PAW PBE,"Wang, Geng, Wu & Chen, J. Chem. Phys. 152, 024118 (2020), arXiv 2003.06626, Tables I-II (this-work PBE)"
+Nb,Wang2020,,,,19.7,VASP PAW PBE,"same paper, Table I; C44 only. Other PBE values it cites for Nb: 10.3, 17.2, 24 GPa"

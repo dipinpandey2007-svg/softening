@@ -64,9 +64,12 @@ Consequence: MP cannot be used blindly as the PBE reference.
 
 All candidate values are kept in the table, with the reason for any rejection.
 
-Result (1 Dec 2026, with the 2015 file): **28 from MP, 5 from MP 2015 (Ni, Na, Nb, Ni3Al, Al3Sc), 3 from Shang et al. 2010 (Al, Ag, Au), 4 with no value** (K, NiTi, Ni3Ga, ZrCo2). For Ni, the 2015 entry matches Shang 2010 almost exactly (275.8/159.2/131.7 against 275.5/160.1/126.3), whereas today's MP is 10–15% low. The 2015 dataset failed the cross-check for Al, Cu and Pt. Al's two published values disagree on C44 (25 against 33).
+Result (1 Dec 2026, after the gap search): **28 from MP, 4 from MP 2015 (Ni, Na, Ni3Al, Al3Sc), 3 from Shang et al. 2010 (Al, Ag, Au), 5 with no value** (K, Nb, NiTi, Ni3Ga, ZrCo2).
 
-**Flagged UNCERTAIN** (the two MP databases disagree by more than 15% and no paper settles it): V (C44 29 against 16), Cr (C11 395 against 499), Fe (C12 175 against 150), Cu3Au (C11 134 against 178). Also treat **Nb** as uncertain: today's MP tensor is not cubic, the 2015 value has a very low C44 (11 GPa), and de Jong et al. warn that Nb and V depend on the PAW potential chosen. For these rows, look for a published PBE value before drawing any conclusion.
+- **V resolved:** Wang et al. 2020 (*J. Chem. Phys.* 152, 024118, arXiv 2003.06626; VASP PAW PBE) gives 266.8/138.5/25.5 GPa, which matches today's MP (271/136/29), so MP is kept. The same paper finds PBE under-predicts V's C44 by about 40% against experiment: a known PBE failure, not noise.
+- **Nb has no reliable PBE value:** the same paper gives PBE C44 = 19.7 GPa, and the other PBE values it cites are 10.3, 17.2 and 24 GPa. MP 2015 (11 GPa) fails the cross-check, and today's MP is not cubic. Nb's PBE C44 is therefore genuinely unsettled, so drop Nb from the PBE comparison or report it separately.
+- **Still UNCERTAIN** (the two MP databases disagree and no open paper settles it): Cr (C11 395 against 499), Fe (C12 175 against 150), Cu3Au (C11 134 against 178).
+- **Searched but not usable (1 Dec 2026):** arXiv 2207.02569 (Fe) has been withdrawn; the RSC supplementary c6ra05194d1 (alkali metals, Cr) returns 404; no open PBE table was found for B2 NiTi, Ni3Ga or C15 ZrCo2.
 
 **Caveat:** only the nine fcc elements had an independent cross-check. The MP values for bcc elements, Pb, Li and all intermetallics are accepted on the cubic and stability checks alone, so treat them as less certain.
 
@@ -85,9 +88,9 @@ Result (1 Dec 2026, with the 2015 file): **28 from MP, 5 from MP 2015 (Ni, Na, N
 | Pt3Al | Cubic L1₂ reportedly not the low-T phase (unverified) | Flag `phase`; check MP polymorph |
 | Pb, K | Very soft, so signals are small | Flag `soft` (numerical noise matters more) |
 
-## Still to do (next session or user)
+## Still to do (needs library access; open sources exhausted 1 Dec 2026)
 
-1. **User:** create a Materials Project account and API key, add `MP_API_KEY=...` to `softening/.env`, and run `python src/fetch_mp_elastic.py`. Expect some intermetallics to have no MP elastic tensor. Those get `notes` = "no successful MP elastic tensor".
-2. Fill `pending` rows from the original papers (candidates listed in the csv, all unverified): the low-T bcc data (Featherston & Neighbours 1963 for Mo, Ta, W), alkalis, Pb, NiAl, Ni3Al, Cu3Au, CuZn, AuZn, AgMg and Fe–Al. Many are paywalled, so the IIT Kanpur library access may be needed.
-3. Choose the lattice-constant reference.
+1. **PBE:** K, NiTi (B2), Ni3Ga, ZrCo2; a settled value for Cr, Fe and Cu3Au. Check papers' functional (PBE) and magnetic state.
+2. **Low-T experiment:** Featherston & Neighbours 1963 (Mo, Ta, W at 4.2 K); Trivisonno et al. (Nb, *J. Low Temp. Phys.*, C44 28.7 GPa as cited in Wang 2020; values not seen); plus the unverified candidates in `reference_exp.csv`.
+3. **Lattice-constant reference:** still to choose (0 K, zero-point corrected).
 4. Experimental coverage of intermetallics will stay thin, so the PBE comparison is the backbone and experiment is a check on the elements.

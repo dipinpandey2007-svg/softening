@@ -5,6 +5,7 @@ Run from softening/:
     python src/run_elastic.py                       # all 40 with MACE-MP-0 medium
     python src/run_elastic.py --model medium-omat-0  # all 40 with MACE-OMAT-0 medium (ASL licence)
     python src/run_elastic.py --model uma-s-1p2p1    # all 40 with UMA-S (use the UMA environment)
+    python src/run_elastic.py --model GRACE-2L-OMAT-medium-base-fp64  # GRACE (use the GRACE environment)
     python src/run_elastic.py --materials Cu MgCu2 --out results/test.csv
 Break-it options (each needs --out):
     --no-relax-ions        keep atoms frozen inside strained cells
@@ -43,7 +44,8 @@ MAX_STEPS = 500
 
 # --model name -> default results file for a full run
 MODELS = {"medium": "results/mace_mp0.csv", "medium-omat-0": "results/mace_omat0.csv",
-          "uma-s-1p2p1": "results/uma_s.csv"}
+          "uma-s-1p2p1": "results/uma_s.csv",
+          "GRACE-2L-OMAT-medium-base-fp64": "results/grace_2l_omat.csv"}
 
 # Starting guesses (angstrom) for materials with no lattice constant in reference_pbe.csv.
 # They only set the search window; the model decides the final value.
@@ -57,6 +59,12 @@ def read_data(name):
 
 def make_calculator(model):
     """Each model family lives in its own environment, so import only what is needed."""
+    if model.startswith("GRACE"):
+        from tensorpotential.calculator import grace_fm
+
+        # The model must already be downloaded (grace_models download <name>).
+        return grace_fm(model)
+
     if not model.startswith("uma"):
         from mace.calculators import mace_mp
 

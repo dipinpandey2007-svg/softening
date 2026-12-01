@@ -55,7 +55,8 @@ def stats(model, ref):
 
 
 # results file name starts with the key -> model name shown on the figure
-NAMES = {"mace_mp0": "MACE-MP-0", "mace_omat0": "MACE-OMAT-0", "uma_s": "UMA-S"}
+NAMES = {"mace_mp0": "MACE-MP-0", "mace_omat0": "MACE-OMAT-0", "uma_s": "UMA-S",
+         "grace_2l_omat": "GRACE-2L-OMAT"}
 
 
 def main():

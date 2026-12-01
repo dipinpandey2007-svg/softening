@@ -1,0 +1,4 @@
+AuZn, model GRACE-2L-OMAT-medium-base-fp64, a = 3.1900 A, volume-conserving strain
+strain   C' from the +strain and -strain mean (GPa)
+0.005       -0.14
+0.01        -0.12

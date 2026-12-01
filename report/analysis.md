@@ -1,6 +1,6 @@
 # Stage 6 analysis (1 Dec 2026)
 
-Written by Claude. Numbers from `src/analyse.py` (output in `results/analysis_summary.txt`) unless stated. Decisions are the user's.
+Numbers from `src/analyse.py` (output in `results/analysis_summary.txt`) unless stated.
 
 ## 1. Headline slopes and their uncertainty
 

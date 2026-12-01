@@ -1,4 +1,4 @@
-"""Stage 6 analysis of the three models' elastic constants. Written by Claude.
+"""Stage 6 analysis of the three models' elastic constants.
 
 Run from softening/:  python src/analyse.py
 Writes results/analysis_summary.txt and results/figures/three_models_vs_pbe.png.

@@ -1,4 +1,4 @@
-"""First parity check of a model's elastic constants against the PBE reference. Written by Claude.
+"""First parity check of a model's elastic constants against the PBE reference.
 
 Run from softening/:  python src/compare_pbe.py [results/mace_mp0.csv]
 

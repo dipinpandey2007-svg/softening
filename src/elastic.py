@@ -1,7 +1,6 @@
 """Fit an elastic constant from stress against strain.
 
-THIS FUNCTION IS WRITTEN BY ME (see CLAUDE.md). The pipeline in run_elastic.py
-calls it once for each of C11, C12 and C44.
+The pipeline in run_elastic.py calls this function once for each of C11, C12 and C44.
 """
 
 import numpy as np

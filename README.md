@@ -138,9 +138,9 @@ The chosen PBE table, [data/reference_pbe.csv](data/reference_pbe.csv), is commi
 | `results/` | elastic constants, raw stresses, comparison tables; figures in `results/figures/` |
 | `report/` | write-up ([writeup.md](report/writeup.md), [PDF](report/writeup.pdf), rebuilt with `src/render_writeup.py`), analysis with critique, literature check |
 
-## Who did what
+## AI assistance
 
-This project was done with heavy help from Claude, an AI assistant. In `src/elastic.py`, I supplied the idea that the stiffness is the slope and wrote the two lines of `fit_stiffness` with step-by-step help. Claude wrote the rest of the code, ran the calculations, did the literature search and analysis, and drafted this README and the write-up. I made the main choices, several of them on Claude's suggestion.
+An AI assistant (Claude) was used for much of the code, calculations, literature search, analysis and drafting.
 
 ## Licences and credits
 

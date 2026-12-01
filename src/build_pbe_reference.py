@@ -1,6 +1,6 @@
 """Merge PBE elastic constants into one reference table (stage 3, hybrid choice).
 
-Written by Claude. Run from softening/:
+Run from softening/:
     python src/build_pbe_reference.py
 
 Inputs

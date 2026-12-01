@@ -1,4 +1,4 @@
-"""Turn report/writeup.md into report/writeup.pdf. Written by Claude.
+"""Turn report/writeup.md into report/writeup.pdf.
 
 Needs the `markdown` package (present in the UMA environment) and Microsoft Edge (Windows).
 Run from softening/:  python src/render_writeup.py
@@ -15,12 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 CSS = """
 @page{size:A4;margin:12mm 14mm}
-body{font:9.4pt/1.28 Calibri,'Segoe UI',sans-serif;color:#111}
+body{font:9.3pt/1.26 Calibri,'Segoe UI',sans-serif;color:#111}
 h1{font-size:13.5pt;margin:0 0 3px} h2{font-size:11pt;margin:7px 0 2px}
 p,ul{margin:3.5px 0} ul{padding-left:18px}
 table{border-collapse:collapse;width:100%;margin:4px 0;font-size:8.6pt;break-inside:avoid}
 td,th{border:1px solid #bbb;padding:1px 5px;text-align:left}
-img{display:block;margin:3px auto;width:66%}
+img{display:block;margin:3px auto 0;width:59%}
+em{font-style:italic}
 a{color:#1d4f91;text-decoration:none}
 ol{margin:3px 0;padding-left:18px;font-size:8pt;line-height:1.2}
 """

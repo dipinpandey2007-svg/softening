@@ -1,6 +1,6 @@
 """Fetch PBE elastic constants from the Materials Project for the 40 cubic materials.
 
-Stage 3 (reference data). Written by Claude.
+Stage 3 (reference data).
 
 Reads MP_API_KEY from softening/.env (gitignored), queries the MP REST API with
 the standard library only (no extra packages), and writes

@@ -1,4 +1,4 @@
-"""Check fit_stiffness on made-up data with a known answer. Written by Claude.
+"""Check fit_stiffness on made-up data with a known answer.
 
 Run from softening/:  python src/check_elastic.py
 """

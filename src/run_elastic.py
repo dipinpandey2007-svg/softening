@@ -1,5 +1,5 @@
-"""Stages 4 and 5: lattice constant, C11, C12 and C44 for every material. Written by Claude,
-except the fit itself (elastic.py).
+"""Stages 4 and 5: lattice constant, C11, C12 and C44 for every material.
+The fit itself is in elastic.py.
 
 Run from softening/:
     python src/run_elastic.py                       # all 40 with MACE-MP-0 medium

@@ -1,4 +1,4 @@
-"""Build the conventional cubic cell of each material from its structure type. Written by Claude."""
+"""Build the conventional cubic cell of each material from its structure type."""
 
 import re
 

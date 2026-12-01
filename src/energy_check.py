@@ -1,4 +1,4 @@
-"""Cross-check of C' for cubic AuZn from energies instead of stress. Written by Claude.
+"""Cross-check of C' for cubic AuZn from energies instead of stress.
 
 Run from softening/, once in each environment:
     python src/energy_check.py medium medium-omat-0     # MACE environment

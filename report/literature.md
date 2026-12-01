@@ -1,6 +1,6 @@
 # Literature check and project angle (stage 2, 1 Dec 2026)
 
-Written by Claude. Each paper below was read in full text (HTML), not only from its abstract. Parts that were only skimmed or summarised are marked.
+Each paper below was read in full text (HTML), not only from its abstract. Parts that were only skimmed or summarised are marked.
 
 ## What has been tested
 

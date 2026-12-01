@@ -1,6 +1,6 @@
 # Reference data (stage 3, 1 Dec 2026)
 
-Written by Claude. Decisions are the user's (1 Dec 2026); sources were read on the dates given, not quoted from memory. Anything marked "unverified" is a lead to check, not a value.
+Decisions date from 1 Dec 2026; sources were read on the dates given, not quoted from memory. Anything marked "unverified" is a lead to check, not a value.
 
 ## Files
 
@@ -12,7 +12,7 @@ Written by Claude. Decisions are the user's (1 Dec 2026); sources were read on t
 | `reference_exp.csv` | Experimental C11, C12, C44 (GPa), temperature, tier, source, flags | 9 low-T or RT fcc values verified; 7 bcc RT values; 24 pending or none |
 | `raw/` | Raw API responses (gitignored) | created by the script |
 
-## Decisions (user, 1 Dec 2026)
+## Decisions (1 Dec 2026)
 
 1. **DFT reference = Materials Project elastic tensors.** They use the same calculation family as MACE-MP-0's training data (MPtrj): PBE, VASP PAW, no +U for these compositions (MP applies +U only to oxides and fluorides). Gaps get filled from published PBE papers, flagged.
 2. **Experiment = low temperature only.** The main experimental comparison uses values measured at 0–80 K or extrapolated to 0 K. Room-temperature (RT) values are recorded with tier `RT` and kept out of the experimental fit. They can be shown separately.
@@ -54,7 +54,7 @@ All tensors were last updated 20 Mar 2025 and are rounded to whole GPa.
 
 Consequence: MP cannot be used blindly as the PBE reference.
 
-## Hybrid PBE reference (decided by user, 1 Dec 2026)
+## Hybrid PBE reference (decided 1 Dec 2026)
 
 `src/build_pbe_reference.py` writes **`reference_pbe.csv`**. For each material it takes the first source that passes the checks, in the order today's MP → MP 2015 (de Jong et al.) → published paper:
 

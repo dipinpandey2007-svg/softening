@@ -1,0 +1,4 @@
+AuZn, model medium, a = 3.1972 A, volume-conserving strain
+strain   C' from the +strain and -strain mean (GPa)
+0.005       -6.11
+0.01        -6.07

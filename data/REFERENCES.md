@@ -7,7 +7,7 @@ Written by Claude. Decisions are the user's (1 Dec 2026); sources were read on t
 | File | What | State |
 | --- | --- | --- |
 | `reference_pbe_mp.csv` | Materials Project PBE C11, C12, C44, lattice constant, MP ID, magnetic ordering | Fetched 1 Dec 2026: 31 of 40 have a tensor; **several are unreliable** (see below) |
-| `reference_pbe.csv` | **Chosen** PBE reference (hybrid), with source and reasons | 32 of 40 filled |
+| `reference_pbe.csv` | **Chosen** PBE reference (hybrid), with source and reasons | 35 of 40 filled |
 | `pbe_literature.csv` | Published PBE values used as fallback and cross-check | fcc elements only so far |
 | `reference_exp.csv` | Experimental C11, C12, C44 (GPa), temperature, tier, source, flags | 9 low-T or RT fcc values verified; 7 bcc RT values; 24 pending or none |
 | `raw/` | Raw API responses (gitignored) | created by the script |

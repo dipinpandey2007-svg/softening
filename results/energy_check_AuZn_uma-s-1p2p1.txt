@@ -1,0 +1,4 @@
+AuZn, model uma-s-1p2p1, a = 3.1841 A, volume-conserving strain
+strain   C' from the +strain and -strain mean (GPa)
+0.005       -1.03
+0.01        -0.98

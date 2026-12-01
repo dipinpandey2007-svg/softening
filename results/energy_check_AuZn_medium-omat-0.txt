@@ -1,0 +1,4 @@
+AuZn, model medium-omat-0, a = 3.1838 A, volume-conserving strain
+strain   C' from the +strain and -strain mean (GPa)
+0.005       -2.92
+0.01        -2.88

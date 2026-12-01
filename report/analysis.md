@@ -21,7 +21,7 @@ Pooled slope (C11, C12, C44) hardly moves across reference choices: MACE-MP-0 0.
 
 ## 3. Residual softening: C′ of B2 compounds
 
-By family, the newer models' median C′ error is near zero except for B2: MACE-OMAT-0 −44%, UMA-S −33% (MACE-MP-0 −51%). The low points are CuZn, AuZn, AgMg and CuPd, which all have small C′ (5–18 GPa in MP).
+By family, the newer models' median C′ error is largest for B2: MACE-OMAT-0 −44%, UMA-S −33% (MACE-MP-0 −51%). The other families lie between −3% and +10% for MACE-OMAT-0 and between −18% and +8% for UMA-S. (Corrected at stage 7: an earlier version said "near zero except for B2".) The low points are CuZn, AuZn, AgMg and CuPd, which all have small C′ (5–18 GPa in MP).
 
 Check against an independent PBE calculation (Alsalmi et al. 2018, VASP PAW PBE, energy fit; `data/pbe_literature.csv`), C′ in GPa:
 
@@ -30,7 +30,7 @@ Check against an independent PBE calculation (Alsalmi et al. 2018, VASP PAW PBE,
 | CuZn | 18.0 | 7.9 | 9.7 | 0.0 | 2.7 | 5.4 |
 | AuZn | 5.0 | 6.0 | 6.7 | −6.1 | −2.9 | −1.0 |
 
-- **AuZn:** two independent PBE calculations and experiment give a small positive C′; all three models give zero or negative (cubic AuZn predicted unstable). The same signs come out of an energy fit (−5.5, −2.2, 0.0 GPa), so this is not an artefact of the stress fit. This is the most robust residual failure found.
+- **AuZn:** two independent PBE calculations and experiment give a small positive C′; all three models give zero or negative (cubic AuZn predicted unstable). An energy fit (`src/energy_check.py`, outputs `results/energy_check_AuZn_*.txt`) gives −6.1, −2.9 and −1.0 GPa, within 0.1 GPa of the stress fit, so this is not an artefact of the stress fit. (Corrected at stage 7: an earlier one-off run, not saved, reported −5.5, −2.2 and 0.0 and could not be reproduced.) This is the most robust residual failure found.
 - **CuZn:** the two PBE values differ by 10 GPa, more than the newer models' gap to the lower value. MP's C11 and C12 each pass the 15% cross-check, but C′ is their small difference, so 10% errors in each become a factor 2 in C′. Against Alsalmi, MACE-OMAT-0 and UMA-S are 2.5–5 GPa low.
 - **AgMg, CuPd:** no independent PBE value found. A paper reporting PBE AgMg as 308.6/88.0/57.9 GPa was not used: its bulk modulus (about 161 GPa) is far from MP (63) and all three models (about 60–67).
 

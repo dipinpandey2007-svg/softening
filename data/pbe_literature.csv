@@ -1,0 +1,19 @@
+material,source,a_A,C11,C12,C44,code,notes
+Al,Shang2010,4.05,101.0,61.0,25.4,VASP PAW PBE,read from LLV2021 Table S3 (ref [25] there)
+Au,Shang2010,4.17,159.1,136.7,27.6,VASP PAW PBE,read from LLV2021 Table S3 (ref [25] there)
+Ag,Shang2010,4.16,115.9,85.1,42.1,VASP PAW PBE,read from LLV2021 Table S3 (ref [25] there)
+Cu,Shang2010,3.64,174.8,122.8,76.3,VASP PAW PBE,read from LLV2021 Table S3 (ref [25] there)
+Ni,Shang2010,3.52,275.5,160.1,126.3,VASP PAW PBE,read from LLV2021 Table S3 (ref [25] there)
+Pd,Shang2010,3.96,198.0,155.7,69.7,VASP PAW PBE,read from LLV2021 Table S3 (ref [25] there)
+Pt,Shang2010,3.99,296.4,225.6,50.7,VASP PAW PBE,read from LLV2021 Table S3 (ref [25] there)
+Rh,Shang2010,3.84,405.3,185.5,176.5,VASP PAW PBE,read from LLV2021 Table S3 (ref [25] there)
+Ir,Shang2010,3.88,580.8,232.0,249.8,VASP PAW PBE,read from LLV2021 Table S3 (ref [25] there)
+Al,LLV2021,4.04,108.9,62.8,32.6,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
+Au,LLV2021,4.16,154.7,129.7,23.3,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
+Ag,LLV2021,4.15,108.2,81.1,43.0,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
+Cu,LLV2021,3.64,177.0,122.1,75.5,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
+Ni,LLV2021,3.52,274.2,156.3,131.2,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
+Pd,LLV2021,3.94,199.3,151.4,57.7,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
+Pt,LLV2021,3.97,309.5,217.5,58.4,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
+Rh,LLV2021,3.82,411.6,180.5,185.1,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only
+Ir,LLV2021,3.87,586.2,231.9,258.9,VASP PAW PBE,LLV2021 Table S3 'Present'; cross-check only

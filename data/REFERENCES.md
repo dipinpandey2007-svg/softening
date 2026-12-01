@@ -7,6 +7,8 @@ Written by Claude. Decisions are the user's (1 Dec 2026); sources were read on t
 | File | What | State |
 | --- | --- | --- |
 | `reference_pbe_mp.csv` | Materials Project PBE C11, C12, C44, lattice constant, MP ID, magnetic ordering | Fetched 1 Dec 2026: 31 of 40 have a tensor; **several are unreliable** (see below) |
+| `reference_pbe.csv` | **Chosen** PBE reference (hybrid), with source and reasons | 32 of 40 filled |
+| `pbe_literature.csv` | Published PBE values used as fallback and cross-check | fcc elements only so far |
 | `reference_exp.csv` | Experimental C11, C12, C44 (GPa), temperature, tier, source, flags | 9 low-T or RT fcc values verified; 7 bcc RT values; 24 pending or none |
 | `raw/` | Raw API responses (gitignored) | created by the script |
 
@@ -50,7 +52,24 @@ All tensors were last updated 20 Mar 2025 and are rounded to whole GPa.
 - **Likely cause:** MP fits *stress* at 0.5–1% strain. In a soft metal those stresses are tiny, so numerical noise in the stress swamps them (the same small-signal problem as stage 1). This is a reading of the pattern, not something MP states.
 - **Magnetism:** MP's summary moments look like r2SCAN values, not PBE: Fe shows 2.64 μB, where PBE gives about 2.2. The elastic tensors themselves are PBE (per the methodology page). Cr came out non-magnetic, and FeAl magnetic (0.72 μB), as expected for PBE started ferromagnetic.
 
-Consequence: MP cannot be used blindly as the PBE reference. Decision pending (user).
+Consequence: MP cannot be used blindly as the PBE reference.
+
+## Hybrid PBE reference (decided by user, 1 Dec 2026)
+
+`src/build_pbe_reference.py` writes **`reference_pbe.csv`**. For each material it takes the first source that passes the checks, in the order today's MP → MP 2015 (de Jong et al.) → published paper:
+
+1. The tensor is cubic to within 2 GPa.
+2. It is mechanically stable (C44 > 0, C11 > |C12|), except NiTi, which is expected to be unstable.
+3. Where an independent published PBE value exists, each constant agrees within 15% or 5 GPa, whichever is larger.
+
+All candidate values are kept in the table, with the reason for any rejection.
+
+Result (1 Dec 2026, without the 2015 file): **28 from MP, 4 from Shang et al. 2010 (Al, Ag, Au, Ni), 8 with no value yet** (Na, K, Nb, NiTi, Ni3Al, Ni3Ga, Al3Sc, ZrCo2). Ni was rejected only narrowly (C12 136 against 160). Al's two published values disagree on C44 (25 against 33).
+
+**Caveat:** only the nine fcc elements had an independent cross-check. The MP values for bcc elements, Pb, Li and all intermetallics are accepted on the cubic and stability checks alone, so treat them as less certain.
+
+- **MP 2015 dataset:** [de Jong et al. 2015](https://escholarship.org/uc/item/36n8b4sp), *Sci. Data* 2, 150009; data on [Dryad](https://doi.org/10.5061/dryad.h505v), file `ec.json` (8.1 MB). Dryad refuses scripted downloads, so it has to be downloaded in a browser and saved as `data/raw/dejong2015/ec.json` (gitignored). The paper (read 1 Dec 2026) states: ferromagnetic start for magnetic elements ("not … anti-ferromagnetic states"); Al and Cu were flagged at normal k-points and re-run at about 25,000 per reciprocal atom; V, Ti and Nb results depend noticeably on the PAW potential chosen.
+- **Published values:** `pbe_literature.csv`. Shang et al., *Comput. Mater. Sci.* 48, 813 (2010), PAW PBE, values as reprinted in LLV2021 Table S3; LLV2021's own VASP-PAW PBE values serve as the cross-check.
 
 ## Hard cases
 

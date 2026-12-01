@@ -139,6 +139,13 @@ def main():
         def fmt(c, k):
             return f"{c[k]:.1f}" if c else ""
         dj_c = dj.get(name)
+        # Where both databases give a cubic tensor, flag disagreement between them
+        # (same method, different years and settings), since many rows have no paper to check against.
+        if mp_cand and dj_c and not cross and mp_cand["dev"] <= 2 and dj_c["dev"] <= 2:
+            worst = max((abs(mp_cand[k] - dj_c[k]) - max(0.15 * abs(dj_c[k]), 5), k) for k in ("C11", "C12", "C44"))
+            if worst[0] > 0:
+                k = worst[1]
+                reasons.append(f"UNCERTAIN: MP and MP2015 disagree on {k} ({mp_cand[k]:.0f} vs {dj_c[k]:.0f})")
         rows.append({
             "material": name,
             "source": chosen["source"] if chosen else "none",

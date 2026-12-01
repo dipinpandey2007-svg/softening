@@ -64,7 +64,9 @@ Consequence: MP cannot be used blindly as the PBE reference.
 
 All candidate values are kept in the table, with the reason for any rejection.
 
-Result (1 Dec 2026, without the 2015 file): **28 from MP, 4 from Shang et al. 2010 (Al, Ag, Au, Ni), 8 with no value yet** (Na, K, Nb, NiTi, Ni3Al, Ni3Ga, Al3Sc, ZrCo2). Ni was rejected only narrowly (C12 136 against 160). Al's two published values disagree on C44 (25 against 33).
+Result (1 Dec 2026, with the 2015 file): **28 from MP, 5 from MP 2015 (Ni, Na, Nb, Ni3Al, Al3Sc), 3 from Shang et al. 2010 (Al, Ag, Au), 4 with no value** (K, NiTi, Ni3Ga, ZrCo2). For Ni, the 2015 entry matches Shang 2010 almost exactly (275.8/159.2/131.7 against 275.5/160.1/126.3), whereas today's MP is 10–15% low. The 2015 dataset failed the cross-check for Al, Cu and Pt. Al's two published values disagree on C44 (25 against 33).
+
+**Flagged UNCERTAIN** (the two MP databases disagree by more than 15% and no paper settles it): V (C44 29 against 16), Cr (C11 395 against 499), Fe (C12 175 against 150), Cu3Au (C11 134 against 178). Also treat **Nb** as uncertain: today's MP tensor is not cubic, the 2015 value has a very low C44 (11 GPa), and de Jong et al. warn that Nb and V depend on the PAW potential chosen. For these rows, look for a published PBE value before drawing any conclusion.
 
 **Caveat:** only the nine fcc elements had an independent cross-check. The MP values for bcc elements, Pb, Li and all intermetallics are accepted on the cubic and stability checks alone, so treat them as less certain.
 

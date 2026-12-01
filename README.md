@@ -4,7 +4,7 @@
 
 **Method:** compute elastic constants and bulk modulus for ~40 metals and intermetallics with three models from different generations; compare to reference values. Softening shows as a parity-plot slope below one.
 
-Status: stage 1 (setup). Results, figures and write-up come later.
+Status: stage 1 done (setup and a copper check, `src/cu_smoke.py`). Results, figures and write-up come later.
 
 ## Layout
 

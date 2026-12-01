@@ -53,8 +53,12 @@ def read_api_key():
 
 
 def get(path, params, key):
-    url = f"{API}{path}?{urllib.parse.urlencode(params)}"
-    req = urllib.request.Request(url, headers={"X-API-KEY": key, "accept": "application/json"})
+    # id_format=legacy returns familiar IDs like "mp-30" instead of the new "mp-aaaa..." form.
+    url = f"{API}{path}?{urllib.parse.urlencode({**params, 'id_format': 'legacy'})}"
+    # Cloudflare in front of the API blocks Python's default "Python-urllib" User-Agent (error 1010),
+    # so send a plain one of our own.
+    req = urllib.request.Request(url, headers={"X-API-KEY": key, "accept": "application/json",
+                                               "User-Agent": "softening-fetch/0.1"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
 

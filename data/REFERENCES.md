@@ -6,7 +6,7 @@ Written by Claude. Decisions are the user's (1 Dec 2026); sources were read on t
 
 | File | What | State |
 | --- | --- | --- |
-| `reference_pbe_mp.csv` | Materials Project PBE C11, C12, C44, lattice constant, MP ID, magnetic ordering | **Not yet created.** Run `python src/fetch_mp_elastic.py` once `MP_API_KEY` is in `softening/.env` |
+| `reference_pbe_mp.csv` | Materials Project PBE C11, C12, C44, lattice constant, MP ID, magnetic ordering | Fetched 1 Dec 2026: 31 of 40 have a tensor; **several are unreliable** (see below) |
 | `reference_exp.csv` | Experimental C11, C12, C44 (GPa), temperature, tier, source, flags | 9 low-T or RT fcc values verified; 7 bcc RT values; 24 pending or none |
 | `raw/` | Raw API responses (gitignored) | created by the script |
 
@@ -39,6 +39,18 @@ From [MP elasticity methodology](https://docs.materialsproject.org/methodology/m
 | — | Bijjala, Atlas & Kumar, arXiv [2501.00127](https://arxiv.org/abs/2501.00127) | No values. Confirms Featherston & Neighbours, Phys. Rev. 130, 1324 (1963) measured Mo, Ta, W at 4.2 K, and that 4.2 K vs 298 K differs by under 2.2% (C11, C12) and 1.5–6.3% (C44) | — |
 
 Not used: the experimental lattice constants in LLV2021 have only two decimals and look like room-temperature values (Cu 3.62 Å). **Lattice-constant reference still to choose:** ideally values corrected to 0 K for thermal expansion and zero-point motion.
+
+## What the MP fetch showed (1 Dec 2026)
+
+All tensors were last updated 20 Mar 2025 and are rounded to whole GPa.
+
+- **Missing, 9 materials.** The fcc entries for Al (mp-134) and Au (mp-81) are marked failed and deprecated, with *negative* shear moduli; real fcc Al and Au are stable. Na and K have no usable bcc tensor. Ni3Al, Ni3Ga and Al3Sc are deprecated with incomplete strain sets ("got 8 of 24 strain states"). B2 NiTi failed with a negative shear modulus, which is the real physics. ZrCo2 failed with absurd values.
+- **Suspect, 2 materials.** Ag (mp-124) gives C44 = 18 GPa against about 43 in two independent PBE calculations (LLV2021; Shang et al. 2010) and 51 in experiment. Nb (mp-75) is not even cubic: its three C44 entries are 43, 42 and 26 GPa.
+- **Agree, the stiff fcc metals.** Ni, Pd, Pt, Rh and Ir are within a few % of the LLV2021 and Shang 2010 PBE values (for example Pt 300/222/58 against 310/218/58). Cu is about 5–10% high on C11 and C12.
+- **Likely cause:** MP fits *stress* at 0.5–1% strain. In a soft metal those stresses are tiny, so numerical noise in the stress swamps them (the same small-signal problem as stage 1). This is a reading of the pattern, not something MP states.
+- **Magnetism:** MP's summary moments look like r2SCAN values, not PBE: Fe shows 2.64 μB, where PBE gives about 2.2. The elastic tensors themselves are PBE (per the methodology page). Cr came out non-magnetic, and FeAl magnetic (0.72 μB), as expected for PBE started ferromagnetic.
+
+Consequence: MP cannot be used blindly as the PBE reference. Decision pending (user).
 
 ## Hard cases
 

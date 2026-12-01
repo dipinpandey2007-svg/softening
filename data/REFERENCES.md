@@ -94,3 +94,10 @@ Result (1 Dec 2026, after the gap search): **28 from MP, 4 from MP 2015 (Ni, Na,
 2. **Low-T experiment:** Featherston & Neighbours 1963 (Mo, Ta, W at 4.2 K); Trivisonno et al. (Nb, *J. Low Temp. Phys.*, C44 28.7 GPa as cited in Wang 2020; values not seen); plus the unverified candidates in `reference_exp.csv`.
 3. **Lattice-constant reference:** still to choose (0 K, zero-point corrected).
 4. Experimental coverage of intermetallics will stay thin, so the PBE comparison is the backbone and experiment is a check on the elements.
+
+## Stage 6 cross-check of B2 compounds (1 Dec 2026)
+
+- Alsalmi et al., Phys. Rev. Materials 2, 113601 (2018), accepted manuscript (link.aps.org/accepted/10.1103/PhysRevMaterials.2.113601), Table I, VASP PAW PBE, energy-strain fit: CuZn 126.3/110.5/89.3 GPa (C′ 7.9), AuZn 121.3/109.3/62.0 (C′ 6.0). Added to `pbe_literature.csv`.
+- MP's CuZn (140/104/85) passes the 15% rule constant by constant, yet its C′ (18) is more than twice Alsalmi's (7.9). The rule does not protect small differences such as C′.
+- AgMg and CuPd: no usable independent PBE value found. One paper's PBE AgMg values (308.6/88.0/57.9) were rejected as implausible (bulk modulus about 161 GPa against about 63 in MP and the models).
+

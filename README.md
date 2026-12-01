@@ -6,7 +6,17 @@
 
 **Angle (from the stage 2 literature check, `report/literature.md`):** a 2026 preprint found the newest models no longer soften on *average* shear modulus. This project splits the stiffness into the separate cubic constants (C11, C12, C44), where softening may survive, and compares three model generations (MACE-MP-0, MACE-OMAT-0, UMA-S) against PBE and experimental references.
 
-Status: stage 1 done (setup and a copper check, `src/cu_smoke.py`); stage 2 done (literature, 40 cubic materials in `data/materials.csv`); stage 3 in progress (reference data: `data/REFERENCES.md`, `data/reference_exp.csv`, `src/fetch_mp_elastic.py`, which needs an MP API key in `.env`). Results, figures and write-up come later.
+Status: stages 1–4 done, except that some reference values are still missing (`data/REFERENCES.md`). First result for MACE-MP-0 against PBE (35 materials, preliminary): parity slopes C11 0.77, C12 1.09, C44 0.58, bulk modulus 0.95. Next: the two newer models.
+
+## Running
+
+```
+python src/check_elastic.py   # tests the stress-strain fit
+python src/run_elastic.py      # MACE-MP-0 on all materials -> results/mace_mp0.csv
+python src/compare_pbe.py      # parity tables and figure
+```
+
+The fit in `src/elastic.py` is mine (written with step-by-step help); the rest of the code was written by Claude.
 
 ## Layout
 

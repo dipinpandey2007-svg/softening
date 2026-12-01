@@ -1,0 +1,41 @@
+material,family,prototype,strukturbericht,space_group,notes
+Al,fcc element,Cu,A1,Fm-3m (225),
+Cu,fcc element,Cu,A1,Fm-3m (225),stage 1 test case
+Ag,fcc element,Cu,A1,Fm-3m (225),
+Au,fcc element,Cu,A1,Fm-3m (225),
+Ni,fcc element,Cu,A1,Fm-3m (225),ferromagnetic
+Pd,fcc element,Cu,A1,Fm-3m (225),
+Pt,fcc element,Cu,A1,Fm-3m (225),Pt-Rh: NIMS Sahara group
+Rh,fcc element,Cu,A1,Fm-3m (225),Pt-Rh: NIMS Sahara group
+Ir,fcc element,Cu,A1,Fm-3m (225),
+Pb,fcc element,Cu,A1,Fm-3m (225),very soft metal; small signals
+Li,bcc element,W,A2,Im-3m (229),low-T ground state is not bcc; use bcc as reference structure
+Na,bcc element,W,A2,Im-3m (229),low-T ground state is not bcc; use bcc as reference structure
+K,bcc element,W,A2,Im-3m (229),very soft; small signals
+V,bcc element,W,A2,Im-3m (229),
+Nb,bcc element,W,A2,Im-3m (229),
+Ta,bcc element,W,A2,Im-3m (229),
+Cr,bcc element,W,A2,Im-3m (229),antiferromagnetic in reality; check how references treat it
+Mo,bcc element,W,A2,Im-3m (229),
+W,bcc element,W,A2,Im-3m (229),
+Fe,bcc element,W,A2,Im-3m (229),ferromagnetic
+NiAl,B2 intermetallic,CsCl,B2,Pm-3m (221),
+CoAl,B2 intermetallic,CsCl,B2,Pm-3m (221),
+FeAl,B2 intermetallic,CsCl,B2,Pm-3m (221),magnetism in DFT is a known issue
+CuZn,B2 intermetallic,CsCl,B2,Pm-3m (221),beta-brass
+AuZn,B2 intermetallic,CsCl,B2,Pm-3m (221),
+AgMg,B2 intermetallic,CsCl,B2,Pm-3m (221),
+CuPd,B2 intermetallic,CsCl,B2,Pm-3m (221),
+NiTi,B2 intermetallic,CsCl,B2,Pm-3m (221),stress test: B2 is mechanically unstable at 0 K
+Ni3Al,L1_2 intermetallic,Cu3Au,L1_2,Pm-3m (221),superalloy gamma-prime phase
+Ni3Ga,L1_2 intermetallic,Cu3Au,L1_2,Pm-3m (221),
+Cu3Au,L1_2 intermetallic,Cu3Au,L1_2,Pm-3m (221),
+Pt3Al,L1_2 intermetallic,Cu3Au,L1_2,Pm-3m (221),check which polymorph references use
+Al3Sc,L1_2 intermetallic,Cu3Au,L1_2,Pm-3m (221),
+Ir3Nb,L1_2 intermetallic,Cu3Au,L1_2,Pm-3m (221),
+Ni3Si,L1_2 intermetallic,Cu3Au,L1_2,Pm-3m (221),
+MgCu2,C15 Laves,MgCu2,C15,Fd-3m (227),internal atom positions must be relaxed under strain
+ZrCo2,C15 Laves,MgCu2,C15,Fd-3m (227),internal atom positions must be relaxed under strain
+TiCr2,C15 Laves,MgCu2,C15,Fd-3m (227),replaces CaAl2; Laves work in Grabowski/Kormann collaboration
+Fe3Al,D0_3 intermetallic,BiF3,D0_3,Fm-3m (225),ferromagnetic
+AlLi,B32 intermetallic,NaTl,B32,Fd-3m (227),

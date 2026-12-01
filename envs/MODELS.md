@@ -11,4 +11,5 @@ Notes
 - Both MACE models share one environment; UMA needs its own (fairchem vs MACE conflict).
 - UMA has task heads; bulk crystals should use `omat` (PBE/PBE+U, VASP 54 like OMat24). Confirm at stage 3.
 - Downloaded (1 Dec 2026): MACE-MP-0 medium only (`20231203mace128L1_epoch199model`).
-- Working choice, open until after stage 2: MACE-MP-0, MACE-OMAT-0, UMA-S.
+- **Decided 1 Dec 2026 (stage 2): MACE-MP-0, MACE-OMAT-0, UMA-S.** Use checkpoint `uma-s-1p2p1` (Hugging Face says uma-s-1 "has a known extensivity bug").
+- Checked 1 Dec 2026: the MACE-OMAT-0 licence (ASL) is "for academic non-commercial use only"; needs mace-torch ≥ 0.3.10. UMA access form asks for legal name, date of birth and organisation.

@@ -1,4 +1,6 @@
-# Do newer universal interatomic potentials still soften? A test on cubic elastic constants
+# Newer universal interatomic potentials stop softening on average, but still under-predict small shear stiffnesses in some intermetallics
+
+*Elastic constants of 40 cubic metals and intermetallics from MACE-MP-0, MACE-OMAT-0 and UMA-S, compared with DFT (PBE)*
 
 Dipin Pandey · B.Tech, Materials Science and Engineering, IIT Kanpur · December 2026
 

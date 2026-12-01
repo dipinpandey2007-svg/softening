@@ -1,8 +1,9 @@
-"""Stage 4: lattice constant, C11, C12 and C44 for every material. Written by Claude,
+"""Stages 4 and 5: lattice constant, C11, C12 and C44 for every material. Written by Claude,
 except the fit itself (elastic.py).
 
 Run from softening/:
     python src/run_elastic.py                       # all 40 with MACE-MP-0 medium
+    python src/run_elastic.py --model medium-omat-0  # all 40 with MACE-OMAT-0 medium (ASL licence)
     python src/run_elastic.py --materials Cu MgCu2 --out results/test.csv
 Break-it options (each needs --out):
     --no-relax-ions        keep atoms frozen inside strained cells
@@ -38,6 +39,9 @@ ROOT = Path(__file__).resolve().parents[1]
 GPA = 160.21766  # 1 eV/A^3 in GPa
 FMAX = 1e-4  # eV/A, force limit for atoms inside a strained cell
 MAX_STEPS = 500
+
+# --model name -> default results file for a full run
+MODELS = {"medium": "results/mace_mp0.csv", "medium-omat-0": "results/mace_omat0.csv"}
 
 # Starting guesses (angstrom) for materials with no lattice constant in reference_pbe.csv.
 # They only set the search window; the model decides the final value.
@@ -123,7 +127,8 @@ def fit_row(material, sb, raw, sizes, relax_ions):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--model", default="medium", help="MACE-MP-0 size (medium = 2023 model)")
+    p.add_argument("--model", default="medium", choices=list(MODELS),
+                   help="medium = MACE-MP-0 (2023); medium-omat-0 = MACE-OMAT-0")
     p.add_argument("--materials", nargs="*")
     p.add_argument("--strains", nargs="+", type=float, default=[0.005, 0.01])
     p.add_argument("--no-relax-ions", action="store_true")
@@ -131,10 +136,10 @@ def main():
     args = p.parse_args()
 
     is_default = (not args.materials and args.strains == [0.005, 0.01]
-                  and not args.no_relax_ions and args.model == "medium")
+                  and not args.no_relax_ions)
     if not args.out and not is_default:
         raise SystemExit("This is not the default full run: name it with --out results/<name>.csv")
-    out = ROOT / (args.out or "results/mace_mp0.csv")
+    out = ROOT / (args.out or MODELS[args.model])
 
     materials = read_data("materials.csv")
     if args.materials:

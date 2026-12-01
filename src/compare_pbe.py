@@ -54,6 +54,10 @@ def stats(model, ref):
     }
 
 
+# results file name starts with the key -> model name shown on the figure
+NAMES = {"mace_mp0": "MACE-MP-0", "mace_omat0": "MACE-OMAT-0", "uma": "UMA-S"}
+
+
 def main():
     path = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "results/mace_mp0.csv")
     model = read(path)
@@ -122,7 +126,8 @@ def main():
         for r in sorted(sel, key=lambda r: -abs(r["diff_GPa"]))[:3]:
             ax.annotate(r["material"], (r["pbe_GPa"], r["model_GPa"]), fontsize=8,
                         textcoords="offset points", xytext=(4, -8))
-    axes[0].set_ylabel("MACE-MP-0 (GPa)")
+    name = next((n for key, n in NAMES.items() if path.stem.startswith(key)), path.stem)
+    axes[0].set_ylabel(f"{name} (GPa)")
     axes[0].legend(fontsize=8, loc="upper left")
     fig.tight_layout()
     figure = ROOT / "results" / "figures" / f"parity_{path.stem}_vs_pbe.png"

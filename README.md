@@ -144,8 +144,9 @@ An AI assistant (Claude) was used for much of the code, calculations, literature
 
 ## Licences and credits
 
-- **This repository:** no licence has been chosen for the code or text. No model weights are included.
+- **This repository:** code under the MIT licence ([LICENSE](LICENSE)). No model weights are included.
 - **MACE-MP-0 weights:** MIT.
 - **MACE-OMAT-0 weights:** Academic Software License (ASL), for academic non-commercial use only. The results here that come from it were produced for non-commercial academic work.
 - **UMA-S weights:** FAIR Chemistry licence and acceptable-use policy; gated on Hugging Face.
+- **GRACE-2L-OMAT weights** (extra model, `results/grace_2l_omat*`; not part of the write-up): Academic Software License, academic non-commercial use.
 - **Reference values:** from the Materials Project, de Jong et al. (2015, *Sci. Data* 2, 150009) and the papers listed in [data/REFERENCES.md](data/REFERENCES.md). Check each source's terms before redistributing its values.
